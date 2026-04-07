@@ -4,7 +4,13 @@
     <section class="hero-section text-center q-py-xl bg-blue-9">
       <div class="q-pa-md q-pa-lg-xl">
         <p class="text-blue-2 text-subtitle1 q-mb-xs">순천대학교 약학대학 임상약학</p>
-        <h1 class="text-white q-my-sm" :class="$q.screen.lt.sm ? 'text-h4' : 'text-h3'" style="font-weight: 700">이선민 교수</h1>
+        <h1
+          class="text-white q-my-sm"
+          :class="$q.screen.lt.sm ? 'text-h4' : 'text-h3'"
+          style="font-weight: 700"
+        >
+          이선민 교수
+        </h1>
 
         <!-- 타이핑 애니메이션 영역 -->
         <div class="text-h6 q-mt-md" style="min-height: 2em">
@@ -104,36 +110,26 @@
         <div class="text-h5 text-blue-9 text-center q-mb-lg">
           <q-icon name="menu_book" size="sm" class="q-mr-sm" />지도 학생 프로젝트
         </div>
-        <q-carousel
-          v-model="slide"
-          animated
-          arrows
-          navigation
-          autoplay
-          color="blue-9"
-          class="q-mx-auto rounded-borders"
-          :style="{ maxWidth: $q.screen.lt.sm ? '100%' : '700px', minHeight: '220px' }"
-        >
-          <q-carousel-slide
-            v-for="(proj, i) in projects"
+        <!-- 프로젝트 카드 그리드: 모바일 1열 / 태블릿 이상 2열 -->
+        <div class="row q-gutter-md justify-center">
+          <q-card
+            v-for="proj in projects"
             :key="proj.title"
-            :name="i"
-            class="flex flex-center"
+            class="hover-lift col-12 col-sm-5"
+            bordered
           >
-            <q-card flat class="hover-lift full-width q-pa-md" style="max-width: 600px">
-              <q-card-section class="row items-center q-pb-xs">
-                <q-badge color="blue-9" :label="proj.year" class="q-mr-sm text-subtitle2" />
-                <span class="text-blue-7 text-subtitle2">{{ proj.type }}</span>
-              </q-card-section>
-              <q-card-section class="text-body1 text-weight-medium">
-                {{ proj.title }}
-              </q-card-section>
-              <q-card-section class="text-caption text-blue-grey-6 q-pt-none">
-                지도 학생: {{ proj.students }}
-              </q-card-section>
-            </q-card>
-          </q-carousel-slide>
-        </q-carousel>
+            <q-card-section class="row items-center q-pb-xs">
+              <q-badge color="blue-9" :label="proj.year" class="q-mr-sm" />
+              <span class="text-blue-7 text-subtitle2">{{ proj.type }}</span>
+            </q-card-section>
+            <q-card-section class="text-body2 text-weight-medium">
+              {{ proj.title }}
+            </q-card-section>
+            <q-card-section class="text-caption text-blue-grey-6 q-pt-none">
+              지도 학생: {{ proj.students }}
+            </q-card-section>
+          </q-card>
+        </div>
       </section>
     </q-intersection>
   </q-page>
@@ -172,7 +168,6 @@ const interests = [
 ]
 
 // ── 지도 학생 프로젝트 데이터 ──
-const slide = ref(0)
 const projects = [
   {
     year: '2024',
